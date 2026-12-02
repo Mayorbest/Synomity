@@ -1,0 +1,37 @@
+rules_version = '2';
+
+// The browser can only READ what staff need for live dashboards.
+// Every write goes through the server (Next.js API routes with the Admin SDK),
+// and students never read the database directly.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function role() { return request.auth != null ? request.auth.token.role : null; }
+    function isExco() { return role() == 'exco'; }
+    function isCounsellor() { return role() == 'counsellor'; }
+    function assignedToMe(convId) {
+      return get(/databases/$(database)/documents/conversations/$(convId)).data.forwardedTo == request.auth.uid;
+    }
+
+    match /conversations/{convId} {
+      allow read: if isExco() || (isCounsellor() && resource.data.forwardedTo == request.auth.uid);
+
+      match /messages/{msgId} {
+        // Excos stop seeing new messages once a conversation is forwarded.
+        allow read: if (isExco() && resource.data.visibleToExco == true)
+                    || (isCounsellor() && assignedToMe(convId));
+      }
+      match /notes/{noteId} {
+        allow read: if isExco();
+      }
+    }
+
+    match /staff/{uid} {
+      allow read: if isExco() || isCounsellor();
+    }
+
+    // classList, students, conversationSecrets, dailyCounts: server only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
