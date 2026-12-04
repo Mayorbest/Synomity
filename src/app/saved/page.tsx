@@ -42,7 +42,7 @@ function Saved() {
   if (!pin) {
     return (
       <div className="p-6 text-center text-sm text-muted">
-        This page can only be shown once, right after sending. <Link href="/" className="font-semibold text-forest underline">Go home</Link>
+        This page can only be shown once, right after sending. <Link href="/dashboard" className="font-semibold text-forest underline">Go to my dashboard</Link>
       </div>
     );
   }

@@ -33,7 +33,7 @@ export function HeroHeader({ title, subtitle, eyebrow, center, icon }: { title: 
 }
 
 /** The short green bar with a back button. */
-export function BarHeader({ title, subtitle, right, back = '/' }: { title: string; subtitle?: string; right?: React.ReactNode; back?: string }) {
+export function BarHeader({ title, subtitle, right, back = '/dashboard' }: { title: string; subtitle?: string; right?: React.ReactNode; back?: string }) {
   const router = useRouter();
   return (
     <header className="flex items-center gap-2 rounded-b-3xl bg-forest px-3.5 pb-4 pt-3.5 text-white">

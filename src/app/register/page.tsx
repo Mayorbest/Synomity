@@ -31,7 +31,7 @@ export default function RegisterPage() {
       await signInWithEmailAndPassword(auth(), syntheticEmail(info.matric), password);
       await auth().currentUser?.getIdToken(true);
       await refresh();
-      router.replace('/');
+      router.replace('/dashboard');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not create your account.');
     } finally {
@@ -60,6 +60,7 @@ export default function RegisterPage() {
         <button disabled={busy} className="btn-primary">{busy ? 'Creating…' : 'Create account'}</button>
       </form>
       <Link href="/login" className="mx-auto mt-3 flex min-h-[44px] items-center text-sm font-semibold text-forest">I already have an account</Link>
+      <Link href="/student" className="mx-auto mb-5 flex min-h-[44px] items-center text-xs text-muted underline">← Back to student area</Link>
     </StudentPage>
   );
 }

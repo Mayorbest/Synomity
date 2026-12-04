@@ -36,7 +36,7 @@ export function useAlarm(active: boolean) {
 
 const NAV = {
   exco: [
-    { href: '/staff', label: 'Inbox' },
+    { href: '/staff/inbox', label: 'Inbox' },
     { href: '/staff/class-lists', label: 'Class lists' },
   ],
   counsellor: [{ href: '/staff/cases', label: 'My cases' }],
@@ -50,8 +50,8 @@ export function StaffShell({ allow, children }: { allow: ('exco' | 'counsellor')
 
   useEffect(() => {
     if (loading) return;
-    if (!user || (role !== 'exco' && role !== 'counsellor')) router.replace('/staff/login');
-    else if (!allow.includes(role)) router.replace(role === 'exco' ? '/staff' : '/staff/cases');
+    if (!user || (role !== 'exco' && role !== 'counsellor')) router.replace('/staff');
+    else if (!allow.includes(role)) router.replace(role === 'exco' ? '/staff/inbox' : '/staff/cases');
   }, [user, role, loading, allow, router]);
 
   if (loading || !role || !allow.includes(role as 'exco')) return <Spinner />;
@@ -83,7 +83,7 @@ export function StaffShell({ allow, children }: { allow: ('exco' | 'counsellor')
             {alerts === 'on' ? 'Alerts & sound on' : alerts === 'blocked' ? 'Notifications blocked' : 'Turn on alerts'}
           </button>
           <span className="text-xs text-forest-soft">Signed in as {name ?? user?.email}</span>
-          <button onClick={() => signOut(auth()).then(() => router.replace('/staff/login'))} className="min-h-[44px] text-left text-xs text-forest-soft underline">Sign out</button>
+          <button onClick={() => signOut(auth()).then(() => router.replace('/staff'))} className="min-h-[44px] text-left text-xs text-forest-soft underline">Sign out</button>
         </div>
       </nav>
       <main className="min-w-0 flex-[999_1_560px] p-5 md:p-7">{children}</main>

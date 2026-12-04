@@ -1,5 +1,6 @@
 'use client';
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/AuthProvider';
@@ -15,7 +16,7 @@ export default function StaffLogin() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (user && role === 'exco') router.replace('/staff');
+    if (user && role === 'exco') router.replace('/staff/inbox');
     if (user && role === 'counsellor') router.replace('/staff/cases');
   }, [user, role, router]);
 
@@ -30,8 +31,9 @@ export default function StaffLogin() {
         await signOut(auth());
         setError('This account is not a staff account.');
       }
-    } catch {
-      setError('Email or password is wrong.');
+    } catch (e) {
+      const code = (e as { code?: string }).code ?? 'unknown';
+      setError(code === 'auth/invalid-credential' ? 'Email or password is wrong.' : `Sign-in failed (${code}).`);
     } finally {
       setBusy(false);
     }
@@ -46,6 +48,7 @@ export default function StaffLogin() {
         <ErrorText>{error}</ErrorText>
         <button disabled={busy} className="btn-primary">{busy ? 'Signing in…' : 'Sign in'}</button>
         <p className="text-center text-xs text-muted">Staff accounts are created by the developer. Students should use the main sign-in page.</p>
+        <Link href="/staff" className="flex min-h-[44px] items-center justify-center text-xs font-semibold text-forest underline">← Back to staff area</Link>
       </form>
     </main>
   );

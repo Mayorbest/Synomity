@@ -38,9 +38,9 @@ export function StudentOnly({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   useEffect(() => {
     if (loading) return;
-    if (!user) router.replace('/login');
+    if (!user) router.replace('/student');
     else if (role === 'exco' || role === 'counsellor') router.replace('/staff');
-    else if (role !== 'student') void signOut(auth()).then(() => router.replace('/login'));
+    else if (role !== 'student') void signOut(auth()).then(() => router.replace('/student'));
   }, [user, role, loading, router]);
   if (loading || role !== 'student') return <Spinner />;
   return <>{children}</>;

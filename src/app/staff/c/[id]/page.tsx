@@ -53,7 +53,7 @@ function ExcoConversation({ id }: { id: string }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <Link href="/staff" aria-label="Back to inbox" className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-forest"><Icon d="M15 18l-6-6 6-6" size={18} /></Link>
+        <Link href="/staff/inbox" aria-label="Back to inbox" className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-forest"><Icon d="M15 18l-6-6 6-6" size={18} /></Link>
         <h1 className="text-2xl font-bold tracking-wide text-forest">{id}</h1>
         <span className="rounded-full bg-mint px-2.5 py-1 text-xs font-bold text-forest">{conv.category}</span>
         {conv.urgent && <span className="rounded-full bg-danger px-2.5 py-1 text-xs font-bold text-white">Urgent</span>}

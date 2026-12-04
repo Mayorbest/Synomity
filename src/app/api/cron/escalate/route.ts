@@ -28,7 +28,7 @@ export async function GET(req: Request) {
       urgent: true,
     });
   }
-   // Delete daily message counters older than 2 days (free-plan replacement for TTL).
+  // Delete daily message counters older than 2 days (free-plan replacement for TTL).
   const old = await db.collection('dailyCounts').where('expireAt', '<', Timestamp.now()).limit(400).get();
   if (!old.empty) {
     const batch = db.batch();

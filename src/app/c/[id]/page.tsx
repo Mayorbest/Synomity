@@ -99,7 +99,7 @@ function Thread({ id }: { id: string }) {
       </div>
       {error && <div className="px-4 pb-2"><ErrorText>{error}</ErrorText></div>}
       {conv?.status === 'closed' ? (
-        <p className="border-t border-[#E1E9E5] bg-white p-4 text-center text-sm text-muted">This conversation is closed. You can start a new one from the home page.</p>
+        <p className="border-t border-[#E1E9E5] bg-white p-4 text-center text-sm text-muted">This conversation is closed. You can start a new one from your dashboard.</p>
       ) : (
         <form onSubmit={send} className="sticky bottom-0 flex items-end gap-2.5 border-t border-[#E1E9E5] bg-white px-3.5 pb-5 pt-2.5">
           <label className="flex flex-1">
