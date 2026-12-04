@@ -91,9 +91,14 @@ export default function LoginPage() {
           <span className="flex min-h-[44px] items-center text-right text-muted">Forgot password? Ask the Welfare Team</span>
         </div>
       </div>
-      <p className="mx-[22px] mb-5 mt-auto pt-6 text-center text-xs leading-relaxed text-muted">
-        Synomity is only for students of the Department of {DEPARTMENT.name}, {DEPARTMENT.school}.
-      </p>
+            <div className="mx-[22px] mb-5 mt-auto flex flex-col items-center gap-1 pt-6 text-center">
+        <p className="text-xs leading-relaxed text-muted">
+          Synomity is only for students of the Department of {DEPARTMENT.name}, {DEPARTMENT.school}.
+        </p>
+        <Link href="/staff/login" className="flex min-h-[44px] items-center text-xs font-semibold text-forest underline">
+          Welfare Team or counsellor? Staff sign in
+        </Link>
+      </div>
     </StudentPage>
   );
 }
