@@ -31,9 +31,18 @@ export default function StaffLogin() {
         await signOut(auth());
         setError('This account is not a staff account.');
       }
-    } catch (e) {
+       } catch (e) {
       const code = (e as { code?: string }).code ?? 'unknown';
-      setError(code === 'auth/invalid-credential' ? 'Email or password is wrong.' : `Sign-in failed (${code}).`);
+      console.error('Staff sign-in failed:', code); // for the developer only (F12 › Console)
+      setError(
+        code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found'
+          ? 'Email or password is wrong.'
+          : code === 'auth/too-many-requests'
+            ? 'Too many attempts. Please wait a few minutes and try again.'
+            : code === 'auth/network-request-failed'
+              ? 'No internet connection. Please check your network and try again.'
+              : 'Sign-in is not available right now. Please try again later.',
+      );
     } finally {
       setBusy(false);
     }
