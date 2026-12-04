@@ -45,7 +45,7 @@ async function main() {
       await auth.updateUser(user.uid, { displayName: name, disabled: false });
     }
     await auth.setCustomUserClaims(user.uid, { role, name });
-    await db.doc(`staff/${user.uid}`).set({ name, role, email, fcmTokens: FieldValue.arrayUnion(), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+        await db.doc(`staff/${user.uid}`).set({ name, role, email, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
     console.log(`Done: ${name} <${email}> is now a ${role}.`);
     if (password) console.log(`Temporary password: ${password}\nAsk them to sign in at /staff/login. They can change it with "Forgot password" in Firebase later.`);
     return;
