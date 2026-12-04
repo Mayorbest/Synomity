@@ -1,3 +1,4 @@
+import { Timestamp } from 'firebase-admin/firestore';
 import { URGENT_ALARM_MINUTES } from '@/config';
 import { adminDb } from '@/lib/firebase-admin';
 import { pushStaff } from '@/lib/push';
@@ -27,5 +28,13 @@ export async function GET(req: Request) {
       urgent: true,
     });
   }
-  return Response.json({ checked: snap.size, escalated });
+   // Delete daily message counters older than 2 days (free-plan replacement for TTL).
+  const old = await db.collection('dailyCounts').where('expireAt', '<', Timestamp.now()).limit(400).get();
+  if (!old.empty) {
+    const batch = db.batch();
+    old.docs.forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  }
+
+  return Response.json({ checked: snap.size, escalated, cleaned: old.size });
 }
