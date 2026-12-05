@@ -54,7 +54,7 @@ export default function MainLanding() {
             <span className="text-xs font-semibold tracking-[0.12em] text-[#9FD3BE]">ANONYMOUS STUDENT SUPPORT</span>
             <h1 className="text-4xl font-bold leading-[1.1] md:text-5xl">Your voice,<br />safely heard.</h1>
             <p className="max-w-lg text-base leading-relaxed text-forest-pale md:text-lg">
-              Synomity lets EEE students reach the Department Welfare Team and G&amp;C counsellors without revealing who they are.
+              Synomity lets SEESites reach the Department Welfare Team and G&amp;C counsellors without revealing who they are.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link href={studentIn ? '/dashboard' : '/student'} className="btn bg-white text-forest hover:bg-mint">
