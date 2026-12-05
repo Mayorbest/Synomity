@@ -1,8 +1,8 @@
 // Everything here is safe to show in the browser.
 export const DEPARTMENT = {
-  name: 'Electrical & Electronics Engineering',
+  name: 'Society of Electrical & Electronics and Computer Engineering',
   school: 'University of Lagos',
-  logo: '/logo.png', // replace public/logo.png with the department logo
+  logo: '/logo.png', // 
 };
 
 export const CATEGORIES = [
@@ -21,7 +21,7 @@ export const URGENT_ALARM_MINUTES = 20;
 // TODO: the Welfare Sec should confirm these before launch.
 export const EMERGENCY_CONTACTS: { name: string; detail: string; phone?: string }[] = [
   { name: 'UNILAG Medical Centre', detail: 'On campus, open 24 hours', phone: '' },
-  { name: 'UNILAG Counselling (G&C) Unit', detail: 'Office hours on weekdays', phone: '' },
+  { name: 'UNILAG Counselling (G&C) Unit', detail: 'Office hours on weekdays', phone: '07045536500' },
   { name: 'Lagos State Emergency', detail: 'Police, fire, ambulance', phone: '112' },
 ];
 
